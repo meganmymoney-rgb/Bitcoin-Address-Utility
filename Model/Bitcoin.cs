@@ -296,9 +296,9 @@ namespace Casascius.Bitcoin {
 
         public static byte[] PubKeyToByteArray(ECPoint point) {
             byte[] pubaddr = new byte[65];
-            byte[] Y = point.Y.ToBigInteger().ToByteArray();
+            byte[] Y = point.Normalize().AffineYCoord.ToBigInteger().ToByteArray();
             Array.Copy(Y, 0, pubaddr, 64 - Y.Length + 1, Y.Length);
-            byte[] X = point.X.ToBigInteger().ToByteArray();
+            byte[] X = point.Normalize().AffineXCoord.ToBigInteger().ToByteArray();
             Array.Copy(X, 0, pubaddr, 32 - X.Length + 1, X.Length);
             pubaddr[0] = 4;
             return pubaddr;
