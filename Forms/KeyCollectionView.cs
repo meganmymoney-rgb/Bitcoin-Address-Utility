@@ -333,6 +333,9 @@ namespace BtcAddress.Forms {
             ExtraEntropy.AddExtraEntropy(DateTime.Now.Ticks.ToString() + e.X + "," + e.Y);
         }
 
+        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e) {
+        }
+
         private void keyDecrypterToolStripMenuItem_Click(object sender, EventArgs e) {
             Program.ShowKeyDecrypter();
         }

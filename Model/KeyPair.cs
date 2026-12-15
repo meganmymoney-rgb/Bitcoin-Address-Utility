@@ -213,13 +213,13 @@ namespace Casascius.Bitcoin {
 
 
             if (IsCompressedPoint) {
-                dd = ps.Curve.CreatePoint(dd.X.ToBigInteger(), dd.Y.ToBigInteger(), true);                
+                dd = ps.Curve.CreatePoint(dd.Normalize().AffineXCoord.ToBigInteger(), dd.Normalize().AffineYCoord.ToBigInteger(), true);                
                 return dd.GetEncoded();
             } else {
                 byte[] pubaddr = new byte[65];
-                byte[] Y = dd.Y.ToBigInteger().ToByteArray();
+                byte[] Y = dd.Normalize().AffineYCoord.ToBigInteger().ToByteArray();
                 Array.Copy(Y, 0, pubaddr, 64 - Y.Length + 1, Y.Length);
-                byte[] X = dd.X.ToBigInteger().ToByteArray();
+                byte[] X = dd.Normalize().AffineXCoord.ToBigInteger().ToByteArray();
                 Array.Copy(X, 0, pubaddr, 32 - X.Length + 1, X.Length);
                 pubaddr[0] = 4;
                 return pubaddr;

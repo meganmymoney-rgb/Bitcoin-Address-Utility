@@ -109,7 +109,7 @@ namespace BtcAddress {
                 ECPoint point = pub.GetECPoint();
                 
                 ECPoint combined = rdoAdd.Checked ? point.Add(priv.GetECPoint()) : point.Multiply(new BigInteger(1, priv.PrivateKeyBytes));
-                ECPoint combinedc = ps.Curve.CreatePoint(combined.X.ToBigInteger(), combined.Y.ToBigInteger(), priv.IsCompressedPoint);
+                ECPoint combinedc = ps.Curve.CreatePoint(combined.Normalize().AffineXCoord.ToBigInteger(), combined.Normalize().AffineYCoord.ToBigInteger(), priv.IsCompressedPoint);
                 PublicKey pkcombined = new PublicKey(combinedc.GetEncoded());
                 txtOutputAddress.Text = pkcombined.AddressBase58;
                 txtOutputPubkey.Text = pkcombined.PublicKeyHex.Replace(" ", "");
@@ -117,7 +117,7 @@ namespace BtcAddress {
             } else {
                 // Adding two public keys
                 ECPoint combined = pub1.GetECPoint().Add(pub2.GetECPoint());
-                ECPoint combinedc = ps.Curve.CreatePoint(combined.X.ToBigInteger(), combined.Y.ToBigInteger(), pub1.IsCompressedPoint);
+                ECPoint combinedc = ps.Curve.CreatePoint(combined.Normalize().AffineXCoord.ToBigInteger(), combined.Normalize().AffineYCoord.ToBigInteger(), pub1.IsCompressedPoint);
                 PublicKey pkcombined = new PublicKey(combinedc.GetEncoded());
                 txtOutputAddress.Text = pkcombined.AddressBase58;
                 txtOutputPubkey.Text = pkcombined.PublicKeyHex.Replace(" ", "");

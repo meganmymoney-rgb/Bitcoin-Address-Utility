@@ -133,7 +133,7 @@ namespace BtcAddress.Forms {
 
             // derive encryption key material
             byte[] derived = new byte[64];
-            SCrypt.ComputeKey(intermediate.passpoint, addresshashplusownersalt, 1024, 1, 1, 1, derived);
+            CryptSharp.Utility.SCrypt.ComputeKey(intermediate.passpoint, addresshashplusownersalt, 1024, 1, 1, 1, derived);
 
             byte[] derivedhalf2 = new byte[32];
             Array.Copy(derived, 32, derivedhalf2, 0, 32);
@@ -169,7 +169,7 @@ namespace BtcAddress.Forms {
                 // Do we want it uncompressed?  then we will have to uncompress it.
                 byte flagbyte = confbytes[5];
                 if ((flagbyte & 0x20) == 0x00) {
-                    pubpoint = ps.Curve.CreatePoint(pubpoint.X.ToBigInteger(), pubpoint.Y.ToBigInteger(), false);
+                    pubpoint = ps.Curve.CreatePoint(pubpoint.Normalize().AffineXCoord.ToBigInteger(), pubpoint.Normalize().AffineYCoord.ToBigInteger(), false);
                 }
 
                 // Convert to bitcoin address and check address hash.

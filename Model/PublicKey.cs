@@ -106,9 +106,10 @@ namespace Casascius.Bitcoin {
         /// </summary>
         private bool validatePoint() {
             var ps = Org.BouncyCastle.Asn1.Sec.SecNamedCurves.GetByName("secp256k1");
-            var y2 = point.Y.Multiply(point.Y);
-            var x3 = point.X.Multiply(point.X).Multiply(point.X);
-            var ax = point.X.Multiply(ps.Curve.A);
+            point = point.Normalize();
+            var y2 = point.AffineYCoord.Multiply(point.AffineYCoord);
+            var x3 = point.AffineXCoord.Multiply(point.AffineXCoord).Multiply(point.AffineXCoord);
+            var ax = point.AffineXCoord.Multiply(ps.Curve.A);
             var x3axb = x3.Add(ax).Add(ps.Curve.B);
             return y2.Equals(x3axb);
         }
@@ -164,18 +165,18 @@ namespace Casascius.Bitcoin {
             byte[] pubKeyBytes = PublicKeyBytes;
             var ps = Org.BouncyCastle.Asn1.Sec.SecNamedCurves.GetByName("secp256k1");
             point = ps.Curve.DecodePoint(pubKeyBytes);
-            var point2 = ps.Curve.CreatePoint(point.X.ToBigInteger(), point.Y.ToBigInteger(), compressed);
+            var point2 = ps.Curve.CreatePoint(point.Normalize().AffineXCoord.ToBigInteger(), point.Normalize().AffineYCoord.ToBigInteger(), compressed);
             return point2.GetEncoded();
         }
 
         public static ECPoint GetUncompressed(ECPoint point) {
             var ps = Org.BouncyCastle.Asn1.Sec.SecNamedCurves.GetByName("secp256k1");
-            return ps.Curve.CreatePoint(point.X.ToBigInteger(), point.Y.ToBigInteger(), false);
+            return ps.Curve.CreatePoint(point.Normalize().AffineXCoord.ToBigInteger(), point.Normalize().AffineYCoord.ToBigInteger(), false);
         }
 
         public static ECPoint GetCompressed(ECPoint point) {
             var ps = Org.BouncyCastle.Asn1.Sec.SecNamedCurves.GetByName("secp256k1");
-            return ps.Curve.CreatePoint(point.X.ToBigInteger(), point.Y.ToBigInteger(), true);
+            return ps.Curve.CreatePoint(point.Normalize().AffineXCoord.ToBigInteger(), point.Normalize().AffineYCoord.ToBigInteger(), true);
         }
 
 
